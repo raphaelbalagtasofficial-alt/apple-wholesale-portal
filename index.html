@@ -1,0 +1,1019 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Raphael Balagtas | Apple Wholesale B2B</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght=300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --apple-black: #000000;
+            --apple-white: #ffffff;
+            --apple-dark: #1d1d1f;
+            --apple-bg: #f5f5f7;
+            --apple-border: #e8e8ed;
+            --apple-blue: #0071e3;
+            --apple-orange: #f56300;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; }
+        body { background-color: var(--apple-white); color: var(--apple-dark); overflow-x: hidden; }
+
+        /* DEVICE DETECTOR MODAL */
+        #device-modal {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0, 0, 0, 0.96); z-index: 9999;
+            display: flex; flex-direction: column; justify-content: center; align-items: center;
+            backdrop-filter: blur(20px); color: var(--apple-white);
+        }
+        .modal-content h2 { font-size: 2rem; margin-bottom: 25px; font-weight: 600; letter-spacing: -0.5px; }
+        .device-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 15px; width: 100%; max-width: 440px; padding: 0 20px; }
+        .device-btn {
+            background: #1c1c1e; border: 1px solid #3a3a3c; color: var(--apple-white);
+            padding: 20px; border-radius: 14px; cursor: pointer; font-size: 1rem; font-weight: 500; transition: 0.2s;
+        }
+        .device-btn:hover { background: var(--apple-blue); border-color: var(--apple-blue); transform: translateY(-2px); }
+
+        /* HEADER & NAVIGATION */
+        header {
+            height: 64px; background: rgba(255, 255, 255, 0.85); backdrop-filter: blur(20px);
+            position: sticky; top: 0; z-index: 100; border-bottom: 1px solid var(--apple-border);
+            display: flex; justify-content: center; padding: 0 24px;
+        }
+        .nav-container { width: 100%; max-width: 1240px; display: flex; justify-content: space-between; align-items: center; }
+        .logo-img { height: 46px; object-fit: contain; cursor: pointer; border-radius: 6px; }
+        .right-nav-actions { display: flex; align-items: center; gap: 20px; }
+        .portal-tag { font-weight: 600; font-size: 0.8rem; color: #86868b; text-transform: uppercase; letter-spacing: 0.5px; }
+        
+        .compare-trigger-btn {
+            background: transparent; border: 1px solid var(--apple-blue); color: var(--apple-blue);
+            padding: 8px 16px; border-radius: 20px; font-weight: 500; font-size: 0.85rem; cursor: pointer; transition: 0.2s;
+        }
+        .compare-trigger-btn:hover { background: var(--apple-blue); color: var(--apple-white); }
+
+        /* CATEGORY SELECTOR BAR */
+        .category-nav { display: flex; justify-content: center; gap: 40px; padding: 16px; background: var(--apple-white); border-bottom: 1px solid var(--apple-border); }
+        .cat-item { color: var(--apple-dark); font-size: 0.9rem; opacity: 0.7; cursor: pointer; transition: 0.2s; }
+        .cat-item:hover, .cat-item.active { opacity: 1; color: var(--apple-blue); font-weight: 500; }
+
+        /* HORIZONTAL STRIP QUICK LINKS */
+        .pmc-quick-section { max-width: 1240px; margin: 30px auto 10px auto; padding: 0 24px; }
+        .pmc-quick-section h2 { font-size: 1.8rem; font-weight: 600; margin-bottom: 25px; letter-spacing: -0.5px; }
+        .pmc-quick-strip { display: flex; justify-content: flex-start; gap: 35px; overflow-x: auto; padding-bottom: 15px; scrollbar-width: none; }
+        .pmc-quick-strip::-webkit-scrollbar { display: none; }
+        
+        .quick-icon-card {
+            flex: 0 0 auto; min-width: 90px; background: var(--apple-white); 
+            text-align: center; cursor: pointer; transition: 0.2s;
+        }
+        .quick-icon-card img { height: 56px; object-fit: contain; margin-bottom: 12px; transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1); }
+        .quick-icon-card:hover img { transform: scale(1.06); }
+        .quick-icon-card p { font-size: 0.85rem; font-weight: 500; color: var(--apple-dark); }
+
+        /* MAIN CATALOG HUB VIEW */
+        .main-view { max-width: 1240px; margin: 20px auto 60px auto; padding: 0 24px; }
+        .main-view h1 { font-size: 2.2rem; font-weight: 700; letter-spacing: -0.8px; margin-bottom: 25px; }
+        .catalog-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 24px; }
+        
+        .grid-card {
+            background: var(--apple-white); border: 1px solid var(--apple-border); border-radius: 18px;
+            padding: 24px; text-align: left; cursor: pointer; transition: 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+            display: flex; flex-direction: column; justify-content: space-between; min-height: 340px;
+        }
+        .grid-card:hover { transform: translateY(-4px); box-shadow: 0 12px 30px rgba(0,0,0,0.04); }
+        .grid-img-wrapper { height: 160px; display: flex; justify-content: center; align-items: center; margin-bottom: 15px; }
+        .grid-card img { max-height: 100%; max-width: 100%; object-fit: contain; }
+        .grid-card .tag-new { color: var(--apple-orange); font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 4px; }
+        .grid-card .tag-spacer { height: 13px; margin-bottom: 4px; }
+        .grid-card h3 { font-size: 1.15rem; font-weight: 600; color: var(--apple-dark); line-height: 1.3; }
+        .grid-card .desc { font-size: 0.85rem; color: #86868b; margin: 4px 0 12px 0; }
+        .grid-card .price { font-size: 0.9rem; color: var(--apple-dark); font-weight: 500; }
+
+        /* PRODUCT DISPLAY LAYOUT */
+        .product-page-layout { max-width: 1100px; margin: 40px auto 120px auto; padding: 0 24px; display: none; grid-template-columns: 1fr 1fr; gap: 50px; }
+        .display-gallery { display: flex; flex-direction: column; align-items: center; background: var(--apple-white); min-height: 450px; }
+        .display-gallery img { max-width: 90%; max-height: 400px; object-fit: contain; }
+
+        /* SPECIFICATION MATRIX BOX */
+        .specifications-panel { width: 100%; background: var(--apple-bg); border-radius: 14px; padding: 20px; margin-top: 30px; border: 1px solid var(--apple-border); }
+        .specifications-panel h4 { font-size: 1rem; font-weight: 600; margin-bottom: 12px; border-bottom: 1px solid #d2d2d7; padding-bottom: 8px; }
+        .spec-item { display: flex; margin-bottom: 10px; font-size: 0.85rem; line-height: 1.4; }
+        .spec-label { width: 100px; font-weight: 600; color: #86868b; flex-shrink: 0; }
+        .spec-val { color: var(--apple-dark); }
+
+        .config-panel { display: flex; flex-direction: column; }
+        .config-panel .sku-tag { font-size: 0.75rem; color: #86868b; margin-top: 4px; text-transform: uppercase; }
+        .config-panel h1 { font-size: 2.6rem; font-weight: 600; letter-spacing: -0.5px; }
+        .config-panel .base-amt { font-size: 2rem; font-weight: 600; margin: 15px 0 5px 0; }
+        
+        .section-divider { margin: 25px 0; border: 0; border-top: 1px solid var(--apple-border); }
+        .config-title { font-size: 0.85rem; font-weight: 600; color: var(--apple-dark); margin-bottom: 12px; }
+
+        /* VISUAL COLORS */
+        .color-flex-row { display: flex; gap: 12px; margin-bottom: 25px; align-items: center; flex-wrap: wrap; }
+        .color-circle {
+            width: 32px; height: 32px; border-radius: 50%; cursor: pointer;
+            border: 2px solid var(--apple-white); outline: 1px solid #d2d2d7; transition: 0.2s;
+        }
+        .color-circle.active { outline: 2px solid var(--apple-blue); }
+
+        /* STORAGE BLOCKS */
+        .block-option {
+            width: 100%; padding: 18px 24px; border: 1px solid var(--apple-border);
+            border-radius: 12px; margin-bottom: 12px; cursor: pointer; text-align: left;
+            display: flex; justify-content: space-between; align-items: center; font-size: 1rem; transition: 0.2s;
+        }
+        .block-option.active { border: 2px solid var(--apple-blue); background: rgba(0,113,227,0.01); }
+        .block-option font { font-weight: 600; }
+
+        /* MOP STACK */
+        .mop-flex { display: flex; gap: 12px; margin-bottom: 15px; }
+        .mop-btn {
+            flex: 1; padding: 14px; border: 1px solid var(--apple-border); border-radius: 10px;
+            background: var(--apple-white); cursor: pointer; text-align: center; font-weight: 500; font-size: 0.9rem;
+        }
+        .mop-btn.active { border: 2px solid var(--apple-blue); font-weight: 600; }
+
+        .finance-calculator-box { background: var(--apple-bg); padding: 20px; border-radius: 14px; margin-top: 10px; }
+        .dp-toggle-row { display: flex; gap: 10px; margin-bottom: 15px; }
+        .dp-btn {
+            flex: 1; padding: 10px; border: 1px solid var(--apple-border); border-radius: 8px;
+            background: var(--apple-white); cursor: pointer; font-size: 0.85rem; font-weight: 500;
+        }
+        .dp-btn.active { background: var(--apple-dark); color: var(--apple-white); border-color: var(--apple-dark); }
+        
+        .installments-list { background: var(--apple-white); border: 1px solid var(--apple-border); border-radius: 10px; padding: 15px; }
+        .inst-item { display: flex; justify-content: space-between; margin-bottom: 10px; font-size: 0.95rem; }
+        .inst-item:last-child { margin-bottom: 0; }
+        .inst-item strong { color: var(--apple-blue); font-weight: 700; }
+
+        .back-link { display: inline-flex; align-items: center; color: var(--apple-blue); cursor: pointer; margin-bottom: 20px; font-weight: 400; font-size: 0.95rem; }
+        .back-link:hover { text-decoration: underline; }
+
+        /* COMPARISON SYSTEM MODAL DRAW */
+        #compare-modal {
+            position: fixed; top: 0; right: -100%; width: 100%; max-width: 650px; height: 100%;
+            background: var(--apple-white); box-shadow: -10px 0 40px rgba(0,0,0,0.15); z-index: 500;
+            transition: 0.4s cubic-bezier(0.16, 1, 0.3, 1); padding: 30px; display: flex; flex-direction: column;
+        }
+        #compare-modal.open { right: 0; }
+        .compare-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 25px; }
+        .compare-header h2 { font-size: 1.5rem; font-weight: 600; }
+        .close-compare { font-size: 1.5rem; cursor: pointer; color: #86868b; }
+        .compare-selectors { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 25px; }
+        .compare-select { width: 100%; padding: 12px; border: 1px solid var(--apple-border); border-radius: 10px; background: var(--apple-bg); font-weight: 500; }
+        
+        .compare-table-wrapper { flex: 1; overflow-y: auto; }
+        .compare-matrix-table { width: 100%; border-collapse: collapse; text-align: left; font-size: 0.85rem; }
+        .compare-matrix-table th { background: var(--apple-bg); padding: 10px; font-weight: 600; border-bottom: 2px solid var(--apple-border); }
+        .compare-matrix-table td { padding: 14px 10px; border-bottom: 1px solid var(--apple-border); vertical-align: top; width: 50%; }
+        .compare-section-title { font-weight: 700; color: var(--apple-blue); text-transform: uppercase; font-size: 0.75rem; letter-spacing: 0.5px; padding-top: 20px !important; }
+
+        /* STICKY BOTTOM STRIP */
+        .sticky-pricing-strip {
+            position: fixed; bottom: 0; left: 0; width: 100%; height: 75px;
+            background: var(--apple-bg); border-top: 1px solid var(--apple-border);
+            display: none; justify-content: center; align-items: center; padding: 0 24px; z-index: 90;
+        }
+        .strip-container { width: 100%; max-width: 1100px; display: flex; justify-content: space-between; align-items: center; }
+        .strip-price-details { display: flex; flex-direction: column; }
+        .strip-price-details .total-label { font-size: 1.3rem; font-weight: 700; }
+        .strip-price-details .sub-monthly { font-size: 0.9rem; color: var(--apple-dark); margin-top: 2px; }
+        .add-cart-btn {
+            background: var(--apple-blue); color: var(--apple-white); border: none;
+            padding: 12px 36px; border-radius: 20px; font-size: 0.95rem; font-weight: 500; cursor: pointer;
+        }
+        .add-cart-btn:hover { background: #0077ed; }
+
+        @media(max-width: 768px) {
+            .product-page-layout { grid-template-columns: 1fr; margin-bottom: 140px; }
+            .display-gallery { min-height: 300px; }
+            .quick-icon-card { flex: 0 0 22%; }
+            .strip-container { flex-direction: column; gap: 10px; text-align: center; }
+            .sticky-pricing-strip { height: auto; padding: 15px 24px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="device-modal">
+        <div class="modal-content">
+            <img src="logo.jpg" alt="Raphael Balagtas Logo" style="height: 90px; margin-bottom: 20px; border-radius: 12px;">
+            <h2>Select your running device configuration</h2>
+            <div class="device-grid">
+                <button class="device-btn" onclick="enterPortal('PC')">PC</button>
+                <button class="device-btn" onclick="enterPortal('Laptop')">Laptop</button>
+                <button class="device-btn" onclick="enterPortal('iPad')">iPad</button>
+                <button class="device-btn" onclick="enterPortal('Mobile')">Mobile</button>
+            </div>
+        </div>
+    </div>
+
+    <header>
+        <div class="nav-container">
+            <img src="logo.jpg" alt="RB Wholesaler Logo" class="logo-img" onclick="filterCategory('ALL')">
+            <div class="right-nav-actions">
+                <button class="compare-trigger-btn" onclick="toggleCompareModal(true)">⚖ Compare Specs</button>
+                <div class="portal-tag">Official Wholesaler Portal</div>
+            </div>
+        </div>
+    </header>
+
+    <nav class="category-nav" id="top-cat-bar">
+        <span class="cat-item active" id="filter-ALL" onclick="filterCategory('ALL')">View All</span>
+        <span class="cat-item" id="filter-MAC" onclick="filterCategory('MAC')">Mac</span>
+        <span class="cat-item" id="filter-IPAD" onclick="filterCategory('IPAD')">iPad</span>
+        <span class="cat-item" id="filter-IPHONE" onclick="filterCategory('IPHONE')">iPhone</span>
+        <span class="cat-item" id="filter-WATCH" onclick="filterCategory('WATCH')">Watch</span>
+        <span class="cat-item" id="filter-AUDIO" onclick="filterCategory('AUDIO')">Music & Audio</span>
+    </nav>
+
+    <section class="pmc-quick-section" id="pmc-quick-links-area">
+        <h2>View all Apple products.</h2>
+        <div class="pmc-quick-strip">
+            <div class="quick-icon-card" onclick="filterCategory('MAC')">
+                <img src="quick_mac.jpg" onerror="this.src='logo.jpg';" alt="Mac">
+                <p>Mac</p>
+            </div>
+            <div class="quick-icon-card" onclick="filterCategory('IPHONE')">
+                <img src="quick_iphone.jpg" onerror="this.src='logo.jpg';" alt="iPhone">
+                <p>iPhone</p>
+            </div>
+            <div class="quick-icon-card" onclick="filterCategory('IPAD')">
+                <img src="quick_ipad.jpg" onerror="this.src='logo.jpg';" alt="iPad">
+                <p>iPad</p>
+            </div>
+            <div class="quick-icon-card" onclick="filterCategory('WATCH')">
+                <img src="quick_watch.jpg" onerror="this.src='logo.jpg';" alt="WATCH">
+                <p>Watch</p>
+            </div>
+            <div class="quick-icon-card" onclick="filterCategory('AUDIO')">
+                <img src="quick_audio.jpg" onerror="this.src='logo.jpg';" alt="Music">
+                <p>Music</p>
+            </div>
+        </div>
+    </section>
+
+    <main class="main-view" id="catalog-view-section">
+        <h1 id="catalog-heading-title">See what's new.</h1>
+        <div class="catalog-grid" id="grid-injection-node"></div>
+    </main>
+
+    <section class="product-page-layout" id="product-page-section">
+        <div class="display-gallery">
+            <img id="pmc-main-image" src="" alt="Dynamic Product Preview" onerror="this.src='logo.jpg';">
+            
+            <div class="specifications-panel">
+                <h4>Technical Specifications Framework</h4>
+                <div class="spec-item"><div class="spec-label">Chipset</div><div class="spec-val" id="spec-chip"></div></div>
+                <div class="spec-item"><div class="spec-label">Display</div><div class="spec-val" id="spec-display"></div></div>
+                <div class="spec-item"><div class="spec-label">Camera</div><div class="spec-val" id="spec-camera"></div></div>
+                <div class="spec-item"><div class="spec-label">Key Features</div><div class="spec-val" id="spec-features"></div></div>
+            </div>
+        </div>
+
+        <div class="config-panel">
+            <div class="back-link" onclick="showCatalogView()">&larr; Back to all products</div>
+            <h1 id="pmc-title"></h1>
+            <div class="sku-tag" id="pmc-sku"></div>
+            
+            <div class="base-amt" id="pmc-base-price"></div>
+
+            <hr class="section-divider">
+
+            <div class="config-title" id="pmc-color-label">Color</div>
+            <div class="color-flex-row" id="pmc-color-row"></div>
+
+            <div class="config-title">Storage / Model Type</div>
+            <div id="pmc-storage-block-container"></div>
+
+            <hr class="section-divider">
+
+            <div class="config-title">Payment Method</div>
+            <div class="mop-flex">
+                <button class="mop-btn active" id="mop-cash" onclick="setPaymentMethod('CASH')">Cash / E-Wallet</button>
+                <button class="mop-btn" id="mop-inst" onclick="setPaymentMethod('INSTALLMENT')">Installment Plans</button>
+            </div>
+
+            <div class="finance-calculator-box" id="finance-calc-area" style="display: none;">
+                <div class="config-title">Choose Security Advance Downpayment</div>
+                <div class="dp-toggle-row">
+                    <button class="dp-btn active" id="dp-10" onclick="setDownpaymentPercentage(10)">10% Downpayment</button>
+                    <button class="dp-btn" id="dp-20" onclick="setDownpaymentPercentage(20)">20% Downpayment</button>
+                </div>
+                
+                <div class="installments-list">
+                    <div class="inst-item"><span>3 Months Plan:</span> <strong id="calc-3mo"></strong></div>
+                    <div class="inst-item"><span>6 Months Plan (Target Cycle):</span> <strong id="calc-6mo"></strong></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div id="compare-modal">
+        <div class="compare-header">
+            <h2>Compare Apple Models</h2>
+            <div class="close-compare" onclick="toggleCompareModal(false)">&times;</div>
+        </div>
+        <div class="compare-selectors">
+            <select id="compare-sel-1" class="compare-select" onchange="runComparison()"></select>
+            <select id="compare-sel-2" class="compare-select" onchange="runComparison()"></select>
+        </div>
+        <div class="compare-table-wrapper">
+            <table class="compare-matrix-table">
+                <thead>
+                    <tr>
+                        <th id="comp-name-1">Device 1</th>
+                        <th id="comp-name-2">Device 2</th>
+                    </tr>
+                </thead>
+                <tbody id="compare-table-body">
+                    </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div class="sticky-pricing-strip" id="pmc-sticky-strip">
+        <div class="strip-container">
+            <div class="strip-price-details">
+                <div class="total-label" id="strip-total-price"></div>
+                <div class="sub-monthly" id="strip-sub-details">or Cash Full Payment</div>
+            </div>
+            <button class="add-cart-btn" onclick="submitOrderToMail()">Checkout via Gmail</button>
+        </div>
+    </div>
+
+    <script>
+        const BUSINESS_EMAIL = "raphaelbalagtas.official@gmail.com";
+        let clientDeviceEnv = "";
+        
+        let activeProduct = null;
+        let selectedColor = "";
+        let selectedStorageIndex = 0;
+        let selectedMOP = "CASH"; 
+        let selectedDPPercentage = 10; 
+
+        const productsInventory = [
+            {
+                id: 300,
+                cat: "MAC",
+                name: "MacBook Neo",
+                skuBase: "SKU: MAC-NEO",
+                desc: "Amazing Mac. Surprising price.",
+                badgeText: "New",
+                isNew: true,
+                chipset: "Apple A18 Pro chip",
+                display: "13.0-inch Liquid Retina Display with IPS Technology",
+                camera: "1080p FaceTime HD Camera Cluster",
+                features: "Magic Keyboard framework, Touch ID, extreme mobile efficiency architecture, Apple Intelligence built for AI",
+                storages: [
+                    { size: "256GB SSD (8GB Unified Memory)", price: 39900 },
+                    { size: "512GB SSD (8GB Unified Memory)", price: 46900 }
+                ],
+                colors: [
+                    { name: "Silver", hex: "#e3e4e5", img: "macneo_silver.jpg" },
+                    { name: "Blush", hex: "#f7dad9", img: "macneo_blush.jpg" },
+                    { name: "Citrus", hex: "#f4ebd2", img: "macneo_citrus.jpg" },
+                    { name: "Indigo", hex: "#3c4858", img: "macneo_indigo.jpg" }
+                ]
+            },
+            {
+                id: 302,
+                cat: "MAC",
+                name: "MacBook Pro M5 14 inch",
+                skuBase: "SKU: MAC-PRO-M5",
+                desc: "Fast runs in the family.",
+                badgeText: "Soon",
+                isNew: true,
+                chipset: "Apple M5 Pro Custom Engine (3nm Architecture)",
+                display: "14.2-inch Liquid Retina XDR 120Hz ProMotion panel",
+                camera: "12MP Center Stage Camera with Desk View integration",
+                features: "Studio-quality mic arrays, multi-port architecture breakout, elite data workflow capacity",
+                storages: [
+                    { size: "16GB / 512GB", price: 99990 },
+                    { size: "32GB / 1TB", price: 124990 }
+                ],
+                colors: [
+                    { name: "Space Black", hex: "#222222", img: "macpro_black.jpg" },
+                    { name: "Silver", hex: "#e3e4e5", img: "macpro_silver.jpg" }
+                ]
+            },
+            {
+                id: 301,
+                cat: "MAC",
+                name: "MacBook Air M5",
+                skuBase: "SKU: MAC-AIR-M5",
+                desc: "Might takes flight.",
+                badgeText: "New",
+                isNew: true,
+                chipset: "Apple M5 Next-Gen Processor node",
+                display: "Liquid Retina Display with wide color tracking profiles",
+                camera: "1080p high fidelity transmission node",
+                features: "Fanless absolute silent structural baseline, extreme lightweight portability framework",
+                storages: [
+                    { size: "13-inch (16GB / 512GB)", price: 72990 },
+                    { size: "13-inch (16GB / 1TB)", price: 84990 },
+                    { size: "13-inch (24GB / 1TB)", price: 96990 },
+                    { size: "15-inch (16GB / 512GB)", price: 85990 },
+                    { size: "15-inch (16GB / 1TB)", price: 97990 },
+                    { size: "15-inch (24GB / 1TB)", price: 109990 }
+                ],
+                colors: [
+                    { name: "Midnight", hex: "#2e3641", img: "macair_midnight.jpg" },
+                    { name: "Starlight", hex: "#f0e4d3", img: "macair_starlight.jpg" },
+                    { name: "Space Gray", hex: "#5d5e62", img: "macair_spacegray.jpg" },
+                    { name: "Silver", hex: "#e3e4e5", img: "macair_silver.jpg" },
+                    { name: "Sky Blue", hex: "#cee3f6", img: "macair_skyblue.jpg" }
+                ]
+            },
+            {
+                id: 110,
+                cat: "IPHONE",
+                name: "iPhone Air",
+                skuBase: "SKU: IP-AIR-BASE",
+                desc: "Impossibly thin. Incredibly functional.",
+                badgeText: "New",
+                isNew: true,
+                chipset: "Apple A19 Pro Flagship CPU (Optimized Neural Accelerator)",
+                display: "6.5-inch Super Retina XDR OLED with 120Hz ProMotion framework",
+                camera: "48MP Fusion Advanced Single Camera System",
+                features: "5.6mm ultra-thin Titanium chassis array, Camera Control physical system, Action Button mechanics",
+                storages: [
+                    { size: "256GB", price: 55990 },
+                    { size: "512GB", price: 70990 },
+                    { size: "1TB", price: 87990 }
+                ],
+                colors: [
+                    { name: "Sky Blue", hex: "#cee3f6", img: "ipair_skyblue.jpg" },
+                    { name: "Light Gold", hex: "#ecdcb9", img: "ipair_gold.jpg" },
+                    { name: "Cloud White", hex: "#fafafa", img: "ipair_white.jpg" },
+                    { name: "Space Black", hex: "#222222", img: "ipair_black.jpg" }
+                ]
+            },
+            {
+                id: 101,
+                cat: "IPHONE",
+                name: "iPhone 17 Pro Max",
+                skuBase: "SKU: IP17-PROMAX",
+                desc: "The ultimate Pro Max experience.",
+                badgeText: "New",
+                isNew: true,
+                chipset: "Apple A19 Pro Full-Core Silicon Hub",
+                display: "6.9-inch Borderless Super Retina XDR Display",
+                camera: "Triple Camera Cluster: 48MP Fusion, 48MP Ultra Wide, 5x Telephoto Matrix",
+                features: "Apple Intelligence core deployment, advanced structural Titanium rails, pro-grade raw workflows",
+                storages: [
+                    { size: "256GB", price: 81990 },
+                    { size: "512GB", price: 93990 },
+                    { size: "1TB", price: 105990 },
+                    { size: "2TB", price: 122990 }
+                ],
+                colors: [
+                    { name: "Cosmic Orange", hex: "#e06d3b", img: "ip17promax_orange.jpg" },
+                    { name: "Deep Blue", hex: "#2c3e50", img: "ip17promax_blue.jpg" },
+                    { name: "Silver", hex: "#e3e4e5", img: "ip17promax_silver.jpg" }
+                ]
+            },
+            {
+                id: 102,
+                cat: "IPHONE",
+                name: "iPhone 17 Pro",
+                skuBase: "SKU: IP17-PRO",
+                desc: "Titanium masterpiece engineering.",
+                badgeText: "New",
+                isNew: true,
+                chipset: "Apple A19 Pro Silicon Architecture",
+                display: "6.3-inch ProMotion dynamic asset screen",
+                camera: "Triple Array Suite: 48MP Fusion Engine and structural Zoom telephoto tracking",
+                features: "Console-grade hardware-accelerated ray tracing mechanics, high-speed data architecture integration",
+                storages: [
+                    { size: "256GB", price: 69990 },
+                    { size: "512GB", price: 76990 },
+                    { size: "1TB", price: 88990 },
+                    { size: "2TB", price: 105990 }
+                ],
+                colors: [
+                    { name: "Cosmic Orange", hex: "#e06d3b", img: "ip17pro_orange.jpg" },
+                    { name: "Deep Blue", hex: "#2c3e50", img: "ip17pro_blue.jpg" },
+                    { name: "Silver", hex: "#e3e4e5", img: "ip17pro_silver.jpg" }
+                ]
+            },
+            {
+                id: 103,
+                cat: "IPHONE",
+                name: "iPhone 17",
+                skuBase: "SKU: IP17-BASE",
+                desc: "The newest flagship architectural iteration.",
+                badgeText: "New",
+                isNew: true,
+                chipset: "Apple A19 Core Processing System",
+                display: "6.1-inch OLED Super Retina display with Dynamic Island mechanics",
+                camera: "Dual Array System: 48MP Main Engine and separate Ultra Wide focal maps",
+                features: "Apple Intelligence framework support, multiple vibrant pastel configurations",
+                storages: [
+                    { size: "256GB", price: 54990 },
+                    { size: "512GB", price: 64990 }
+                ],
+                colors: [
+                    { name: "Black", hex: "#222222", img: "ip17_black.jpg" },
+                    { name: "White", hex: "#fafafa", img: "ip17_white.jpg" },
+                    { name: "Mist Blue", hex: "#a4b9c7", img: "ip17_mistblue.jpg" },
+                    { name: "Lavender", hex: "#d3c2db", img: "ip17_lavender.jpg" },
+                    { name: "Sage", hex: "#9da1aa", img: "ip17_sage.jpg" }
+                ]
+            },
+            {
+                id: 111,
+                cat: "IPHONE",
+                name: "iPhone 17e",
+                skuBase: "SKU: IP17E-BASE",
+                desc: "Elegant durability. Essential performance.",
+                badgeText: "New",
+                isNew: true,
+                chipset: "Apple A19 Architecture (Quad-Core GPU Node with 16-Core Neural Engine)",
+                display: "6.1-inch Super Retina XDR OLED Solid Display Framework",
+                camera: "48MP Fusion System with 2x Optical Quality Cropping Engine",
+                features: "MagSafe/Qi2 wireless interface charging matrix, Ceramic Shield 2 protection profile, Action Button mechanics",
+                storages: [
+                    { size: "256GB", price: 44990 },
+                    { size: "512GB", price: 59990 }
+                ],
+                colors: [
+                    { name: "Soft Pink", hex: "#f9d7db", img: "ip17e_pink.jpg" },
+                    { name: "Black", hex: "#222222", img: "ip17e_black.jpg" },
+                    { name: "White", hex: "#fafafa", img: "ip17e_white.jpg" }
+                ]
+            },
+            {
+                id: 201,
+                cat: "IPAD",
+                name: "iPad A16",
+                skuBase: "SKU: MD4E4PP/A",
+                desc: "A colorful way to look at data.",
+                badgeText: "",
+                isNew: false,
+                chipset: "Apple A16 Bionic System",
+                display: "10.9-inch Liquid Retina Display with True Tone profiling",
+                camera: "12MP Wide back camera tracking node",
+                features: "USB-C system compatibility, horizontal stereo audio array deployment",
+                storages: [
+                    { size: "128GB", price: 19800 },
+                    { size: "256GB", price: 28000 },
+                    { size: "512GB", price: 42000 }
+                ],
+                colors: [
+                    { name: "Pink", hex: "#e27b8d", img: "ipad2025_pink.jpg" },
+                    { name: "Blue", hex: "#7fa1bd", img: "ipad2025_blue.jpg" },
+                    { name: "Yellow", hex: "#f3e08b", img: "ipad2025_yellow.jpg" },
+                    { name: "Silver", hex: "#dadcdb", img: "ipad2025_silver.jpg" }
+                ]
+            },
+            {
+                id: 202,
+                cat: "IPAD",
+                name: "iPad Air M4",
+                skuBase: "SKU: IPAD-AIR-M4",
+                desc: "Now supercharged by M4.",
+                badgeText: "",
+                isNew: false,
+                chipset: "Apple M4 Desktop Architecture Node",
+                display: "Available in 11-inch or 13-inch Liquid Retina structural frames",
+                camera: "12MP Landscape Center Stage front system camera",
+                features: "Apple Pencil Pro tracking sensor support, incredible speed metrics for intensive statistical rendering",
+                storages: [
+                    { size: "11-inch (128GB)", price: 42990 },
+                    { size: "11-inch (256GB)", price: 49990 },
+                    { size: "11-inch (512GB)", price: 63990 },
+                    { size: "11-inch (1TB)", price: 77990 },
+                    { size: "13-inch (128GB)", price: 54990 },
+                    { size: "13-inch (256GB)", price: 62990 },
+                    { size: "13-inch (512GB)", price: 75990 },
+                    { size: "13-inch (1TB)", price: 89990 }
+                ],
+                colors: [
+                    { name: "Space Gray", hex: "#5d5e62", img: "ipadair_spacegray.jpg" },
+                    { name: "Blue", hex: "#7fa1bd", img: "ipadair_blue.jpg" },
+                    { name: "Purple", hex: "#d3c2db", img: "ipadair_purple.jpg" },
+                    { name: "Starlight", hex: "#f0e4d3", img: "ipadair_starlight.jpg" }
+                ]
+            },
+            {
+                id: 105,
+                cat: "IPHONE",
+                name: "iPhone 16",
+                skuBase: "SKU: IP16-BASE",
+                desc: "A total powerhouse unit.",
+                badgeText: "",
+                isNew: false,
+                chipset: "Apple A18 Core Processing Unit",
+                display: "6.1-inch Super Retina display mapping layout",
+                camera: "48MP Fusion Advanced system array",
+                features: "Camera Control physical link mechanism, Action button migration",
+                storages: [
+                    { size: "128GB", price: 43990 },
+                    { size: "256GB", price: 56990 }
+                ],
+                colors: [
+                    { name: "Ultramarine", hex: "#3b5ca9", img: "ip16_ultra.jpg" },
+                    { name: "Teal", hex: "#8fc0be", img: "ip16_teal.jpg" },
+                    { name: "Pink", hex: "#f7c5c2", img: "ip16_pink.jpg" },
+                    { name: "White", hex: "#fafafa", img: "ip16_white.jpg" },
+                    { name: "Black", hex: "#222222", img: "ip16_black.jpg" }
+                ]
+            },
+            {
+                id: 108,
+                cat: "IPHONE",
+                name: "iPhone 16 Plus",
+                skuBase: "SKU: IP16-PLUS",
+                desc: "Bigger dynamic framework interface.",
+                badgeText: "",
+                isNew: false,
+                chipset: "Apple A18 High Performance Processor",
+                display: "6.7-inch Large Screen Form Factor Layout",
+                camera: "48MP Fusion tracking core matrix",
+                features: "Extended high capability power supply cell structure, Action Button capabilities",
+                storages: [
+                    { size: "128GB", price: 56990 },
+                    { size: "256GB", price: 63990 }
+                ],
+                colors: [
+                    { name: "Ultramarine", hex: "#3b5ca9", img: "ip16plus_ultra.jpg" },
+                    { name: "Teal", hex: "#8fc0be", img: "ip16plus_teal.jpg" },
+                    { name: "Pink", hex: "#f7c5c2", img: "ip16plus_pink.jpg" },
+                    { name: "White", hex: "#fafafa", img: "ip16plus_white.jpg" },
+                    { name: "Black", hex: "#222222", img: "ip16plus_black.jpg" }
+                ]
+            },
+            {
+                id: 106,
+                cat: "IPHONE",
+                name: "iPhone 15",
+                skuBase: "SKU: IP15-BASE",
+                desc: "Dynamic Island infrastructure capabilities.",
+                badgeText: "",
+                isNew: false,
+                chipset: "Apple A16 Bionic core unit layout",
+                display: "6.1-inch Dynamic Island operational mapping screen",
+                camera: "48MP Main high baseline capture framework",
+                features: "USB-C absolute universal data transition support",
+                storages: [
+                    { size: "128GB", price: 37000 },
+                    { size: "256GB", price: 42990 }
+                ],
+                colors: [
+                    { name: "Black", hex: "#2d2d2d", img: "iphone15_black.jpg" },
+                    { name: "Pink", hex: "#f4d0d4", img: "iphone15_pink.jpg" }
+                ]
+            },
+            {
+                id: 107,
+                cat: "IPHONE",
+                name: "iPhone 14",
+                skuBase: "SKU: IP14-BASE",
+                desc: "Vibrant dual-camera architecture design.",
+                badgeText: "",
+                isNew: false,
+                chipset: "Apple A15 Bionic high velocity asset core",
+                display: "6.1-inch standard architectural setup screen",
+                camera: "12MP Dual operational capture system",
+                features: "Classic configuration matrix with durable aerospace aluminum build",
+                storages: [
+                    { size: "128GB", price: 31990 },
+                    { size: "256GB", price: 38990 }
+                ],
+                colors: [
+                    { name: "Midnight", hex: "#1c232b", img: "iphone14_midnight.jpg" },
+                    { name: "Starlight", hex: "#f9f6f2", img: "iphone14_starlight.jpg" },
+                    { name: "Blue", hex: "#a0b4c9", img: "iphone14_blue.jpg" }
+                ]
+            },
+            {
+                id: 401,
+                cat: "AUDIO",
+                name: "AirPods 4 with Active Noise Cancellation",
+                skuBase: "SKU: AUDIO-AP4-ANC",
+                desc: "Iconic sound configuration, now open-ear premium comfort with ANC.",
+                badgeText: "New",
+                isNew: true,
+                chipset: "Apple H2 Headphone Silicon Node",
+                display: "Acoustic open-ear ergonomics monitoring map",
+                camera: "None",
+                features: "With Active Noise Cancellation (ANC), Transparency Mode, Adaptive Audio algorithms, Voice Isolation tech",
+                storages: [{ size: "Wireless ANC Charging Set", price: 8490 }],
+                colors: [{ name: "White", hex: "#fafafa", img: "airpods4.jpg" }]
+            },
+            {
+                id: 403,
+                cat: "AUDIO",
+                name: "AirPods 4",
+                skuBase: "SKU: AUDIO-AP4-BASE",
+                desc: "The new standard for open-ear fit and audio performance.",
+                badgeText: "New",
+                isNew: true,
+                chipset: "Apple H2 Headphone Silicon Node",
+                display: "Acoustic open-ear ergonomics monitoring map",
+                camera: "None",
+                features: "Personalized Spatial Audio, dynamic head tracking, updated acoustics framework, USB-C charging case",
+                storages: [{ size: "Standard Charging Set", price: 6490 }],
+                colors: [{ name: "White", hex: "#fafafa", img: "airpods4.jpg" }]
+            },
+            {
+                id: 402,
+                cat: "AUDIO",
+                name: "AirPods Pro 3",
+                skuBase: "SKU: AUDIO-APPRO3",
+                desc: "Next-level active noise cancellation capabilities.",
+                badgeText: "New",
+                isNew: true,
+                chipset: "Apple H3 Elite Audio Engine node",
+                display: "Pro customized passive seal map system",
+                camera: "None",
+                features: "Double-efficiency adaptive active audio canceling systems, high resolution fidelity sound",
+                storages: [{ size: "Pro Wireless ANC Set", price: 12990 }],
+                colors: [{ name: "White", hex: "#fafafa", img: "airpodspro3.jpg" }]
+            }
+        ];
+
+        function currency(num) { return "₱" + num.toLocaleString('en-PH'); }
+
+        function enterPortal(device) {
+            clientDeviceEnv = device;
+            document.getElementById('device-modal').style.display = 'none';
+            buildComparisonDropdowns();
+        }
+
+        function renderMainGrid(filter = "ALL") {
+            const gridNode = document.getElementById('grid-injection-node');
+            gridNode.innerHTML = "";
+            const targetList = filter === "ALL" ? productsInventory : productsInventory.filter(p => p.cat === filter);
+
+            targetList.forEach(prod => {
+                const card = document.createElement('div');
+                card.className = 'grid-card';
+                card.onclick = () => launchProductPage(prod.id);
+                
+                const badgeElement = (prod.badgeText && prod.badgeText !== "") ? `<div class="tag-new">${prod.badgeText}</div>` : `<div class="tag-spacer"></div>`;
+
+                card.innerHTML = `
+                    <div>
+                        ${badgeElement}
+                        <h3>${prod.name}</h3>
+                        <p class="desc">${prod.desc || ''}</p>
+                    </div>
+                    <div class="grid-img-wrapper">
+                        <img src="${prod.colors[0].img}" onerror="this.src='logo.jpg';" alt="${prod.name}">
+                    </div>
+                    <div>
+                        <p class="price">Buy now. Starts at ${currency(prod.storages[0].price)}</p>
+                    </div>
+                `;
+                gridNode.appendChild(card);
+            });
+        }
+
+        function filterCategory(cat) {
+            document.querySelectorAll('.cat-item').forEach(i => i.classList.remove('active'));
+            const element = document.getElementById(`filter-${cat}`);
+            if (element) element.classList.add('active');
+            
+            showCatalogView();
+            
+            if (cat === "ALL") {
+                document.getElementById('catalog-heading-title').innerText = "See what's new.";
+                document.getElementById('pmc-quick-links-area').style.display = "block";
+            } else {
+                document.getElementById('catalog-heading-title').innerText = `Explore ${cat}`;
+                document.getElementById('pmc-quick-links-area').style.display = "none";
+            }
+            
+            renderMainGrid(cat);
+        }
+
+        function showCatalogView() {
+            document.getElementById('catalog-view-section').style.display = "block";
+            document.getElementById('top-cat-bar').style.display = "flex";
+            document.getElementById('product-page-section').style.display = "none";
+            document.getElementById('pmc-sticky-strip').style.display = "none";
+            window.scrollTo(0,0);
+        }
+
+        function launchProductPage(productId) {
+            activeProduct = productsInventory.find(p => p.id === productId);
+            selectedColor = activeProduct.colors[0].name;
+            selectedStorageIndex = 0;
+            selectedMOP = "CASH";
+            selectedDPPercentage = 10;
+
+            document.getElementById('catalog-view-section').style.display = "none";
+            document.getElementById('top-cat-bar').style.display = "none";
+            document.getElementById('pmc-quick-links-area').style.display = "none";
+            document.getElementById('product-page-section').style.display = "grid";
+            document.getElementById('pmc-sticky-strip').style.display = "flex";
+
+            syncProductPageUI();
+            window.scrollTo(0,0);
+        }
+
+        function syncProductPageUI() {
+            if (!activeProduct) return;
+
+            let currentAvailableColors = [...activeProduct.colors];
+            const currentStorage = activeProduct.storages[selectedStorageIndex];
+
+            if (activeProduct.id === 107) { 
+                if (currentStorage.size === "128GB") {
+                    currentAvailableColors = activeProduct.colors.filter(c => c.name !== "Blue");
+                    if (selectedColor === "Blue") {
+                        selectedColor = "Midnight"; 
+                    }
+                }
+            }
+
+            document.getElementById('pmc-title').innerText = activeProduct.name;
+            document.getElementById('pmc-sku').innerText = activeProduct.skuBase;
+            
+            const currentPrice = currentStorage.price;
+            document.getElementById('pmc-base-price').innerText = currency(currentPrice);
+
+            const activeColorObj = currentAvailableColors.find(c => c.name === selectedColor) || currentAvailableColors[0];
+            document.getElementById('pmc-main-image').src = activeColorObj.img;
+            document.getElementById('pmc-color-label').innerText = `Color - ${activeColorObj.name}`;
+
+            // PUSH CORE TECH SPECIFICATIONS VALUES
+            document.getElementById('spec-chip').innerText = activeProduct.chipset || "N/A Framework";
+            document.getElementById('spec-display').innerText = activeProduct.display || "N/A Panel Layout";
+            document.getElementById('spec-camera').innerText = activeProduct.camera || "N/A Camera Configuration";
+            document.getElementById('spec-features').innerText = activeProduct.features || "N/A Structural Logic";
+
+            const colorRow = document.getElementById('pmc-color-row');
+            colorRow.innerHTML = "";
+            currentAvailableColors.forEach(c => {
+                const circle = document.createElement('div');
+                circle.className = `color-circle ${c.name === selectedColor ? 'active' : ''}`;
+                circle.style.backgroundColor = c.hex;
+                circle.title = c.name;
+                circle.onclick = () => { selectedColor = c.name; syncProductPageUI(); };
+                colorRow.appendChild(circle);
+            });
+
+            const storageContainer = document.getElementById('pmc-storage-block-container');
+            storageContainer.innerHTML = "";
+            activeProduct.storages.forEach((st, idx) => {
+                const block = document.createElement('div');
+                block.className = `block-option ${idx === selectedStorageIndex ? 'active' : ''}`;
+                block.onclick = () => { selectedStorageIndex = idx; syncProductPageUI(); };
+                block.innerHTML = `<span>${st.size}</span><font>${currency(st.price)}</font>`;
+                storageContainer.appendChild(block);
+            });
+
+            const calcArea = document.getElementById('finance-calc-area');
+            if (selectedMOP === "INSTALLMENT") {
+                calcArea.style.display = "block";
+                document.getElementById('mop-cash').classList.remove('active');
+                document.getElementById('mop-inst').classList.add('active');
+
+                const downpaymentAmount = currentPrice * (selectedDPPercentage / 100);
+                const principalBalance = currentPrice - downpaymentAmount;
+
+                let interestFactor3 = selectedDPPercentage === 10 ? 1.045 : 1.03;
+                let interestFactor6 = selectedDPPercentage === 10 ? 1.085 : 1.06;
+
+                const m3 = Math.round((principalBalance * interestFactor3) / 3);
+                const m6 = Math.round((principalBalance * interestFactor6) / 6);
+
+                document.getElementById('calc-3mo').innerText = `${currency(m3)}/mo.`;
+                document.getElementById('calc-6mo').innerText = `${currency(m6)}/mo.`;
+
+                document.getElementById('strip-total-price').innerText = currency(currentPrice);
+                document.getElementById('strip-sub-details').innerText = `Requires ${selectedDPPercentage}% Downpayment (${currency(downpaymentAmount)})`;
+            } else {
+                calcArea.style.display = "none";
+                document.getElementById('mop-cash').classList.add('active');
+                document.getElementById('mop-inst').classList.remove('active');
+
+                document.getElementById('strip-total-price').innerText = currency(currentPrice);
+                document.getElementById('strip-sub-details').innerText = "Full cash checkout configuration";
+            }
+        }
+
+        function setPaymentMethod(mop) {
+            selectedMOP = mop;
+            syncProductPageUI();
+        }
+
+        function setDownpaymentPercentage(pct) {
+            selectedDPPercentage = pct;
+            document.getElementById('dp-10').classList.remove('active');
+            document.getElementById('dp-20').classList.remove('active');
+            document.getElementById(`dp-${pct}`).classList.add('active');
+            syncProductPageUI();
+        }
+
+        /* DYNAMIC COMPARISON MECHANICS SYSTEM */
+        function toggleCompareModal(open) {
+            const el = document.getElementById('compare-modal');
+            if(open) {
+                el.classList.add('open');
+                runComparison();
+            } else {
+                el.classList.remove('open');
+            }
+        }
+
+        function buildComparisonDropdowns() {
+            const s1 = document.getElementById('compare-sel-1');
+            const s2 = document.getElementById('compare-sel-2');
+            s1.innerHTML = "";
+            s2.innerHTML = "";
+
+            productsInventory.forEach((p, idx) => {
+                const opt1 = document.createElement('option');
+                opt1.value = p.id;
+                opt1.innerText = p.name;
+                if(p.id === 110) opt1.selected = true; 
+                s1.appendChild(opt1);
+
+                const opt2 = document.createElement('option');
+                opt2.value = p.id;
+                opt2.innerText = p.name;
+                if(p.id === 111) opt2.selected = true; 
+                s2.appendChild(opt2);
+            });
+        }
+
+        function runComparison() {
+            const id1 = parseInt(document.getElementById('compare-sel-1').value);
+            const id2 = parseInt(document.getElementById('compare-sel-2').value);
+
+            const p1 = productsInventory.find(p => p.id === id1);
+            const p2 = productsInventory.find(p => p.id === id2);
+
+            document.getElementById('comp-name-1').innerText = p1.name;
+            document.getElementById('comp-name-2').innerText = p2.name;
+
+            const tbody = document.getElementById('compare-table-body');
+            
+            let storageString1 = p1.storages.map(s => `${s.size} (${currency(s.price)})`).join('<br>');
+            let storageString2 = p2.storages.map(s => `${s.size} (${currency(s.price)})`).join('<br>');
+
+            let colorsString1 = p1.colors.map(c => c.name).join(', ');
+            let colorsString2 = p2.colors.map(c => c.name).join(', ');
+
+            tbody.innerHTML = `
+                <tr><td colspan="2" class="compare-section-title">Wholesale Valuation & Storage</td></tr>
+                <tr><td><strong>Starts at:</strong> ${currency(p1.storages[0].price)}</td><td><strong>Starts at:</strong> ${currency(p2.storages[0].price)}</td></tr>
+                <tr><td>${storageString1}</td><td>${storageString2}</td></tr>
+
+                <tr><td colspan="2" class="compare-section-title">Hardware Performance</td></tr>
+                <tr><td><strong>Chipset:</strong><br>${p1.chipset || 'Standard Platform'}</td><td><strong>Chipset:</strong><br>${p2.chipset || 'Standard Platform'}</td></tr>
+                
+                <tr><td colspan="2" class="compare-section-title">Display & Camera Architecture</td></tr>
+                <tr><td><strong>Screen:</strong><br>${p1.display || 'Retina Frame'}</td><td><strong>Screen:</strong><br>${p2.display || 'Retina Frame'}</td></tr>
+                <tr><td><strong>Optics:</strong><br>${p1.camera || 'Standard Camera'}</td><td><strong>Optics:</strong><br>${p2.camera || 'Standard Camera'}</td></tr>
+
+                <tr><td colspan="2" class="compare-section-title">Esthetics & Core Engine Features</td></tr>
+                <tr><td><strong>Colors:</strong><br>${colorsString1}</td><td><strong>Colors:</strong><br>${colorsString2}</td></tr>
+                <tr><td><strong>System Profiles:</strong><br>${p1.features || 'Standard Features'}</td><td><strong>System Profiles:</strong><br>${p2.features || 'Standard Features'}</td></tr>
+            `;
+        }
+
+        function submitOrderToMail() {
+            const currentStorage = activeProduct.storages[selectedStorageIndex];
+            const currentPrice = currentStorage.price;
+            
+            alert("Order Data Compiled! Please wait for my response via Gmail or Messenger regarding your payment verification and mode of delivery protocols.");
+
+            let subjectLine = `[WHOLESALE ORDER] ${activeProduct.name} - ${currentStorage.size}`;
+            let emailBody = `B2B WHOLESALE SYSTEM DISPATCH ORDER REPORT\n` +
+                            `--------------------------------------------------\n` +
+                            `Buyer Device Environment: ${clientDeviceEnv}\n` +
+                            `Model Name: ${activeProduct.name}\n` +
+                            `Storage Selection: ${currentStorage.size}\n` +
+                            `Color Selection: ${selectedColor}\n` +
+                            `Base Value Reference: ${currency(currentPrice)}\n` +
+                            `Payment Method: ${selectedMOP}\n`;
+
+            if (selectedMOP === "INSTALLMENT") {
+                const dpAmt = currentPrice * (selectedDPPercentage / 100);
+                const remainingPrincipal = currentPrice - dpAmt;
+                
+                emailBody += `Downpayment Strategy Percentage: ${selectedDPPercentage}%\n` +
+                             `Immediate Security Cash Advance Paid: ${currency(dpAmt)}\n` +
+                             `Financed Outstanding Balance: ${currency(remainingPrincipal)}\n\n` +
+                             `Calculated Monthly Installments Options:\n` +
+                             `- 3 Months Term: ${document.getElementById('calc-3mo').innerText}\n` +
+                             `- 6 Months Term: ${document.getElementById('calc-6mo').innerText} (Target Credit Offset Cycle)\n`;
+            }
+
+            emailBody += `--------------------------------------------------\n` +
+                         `Please verify allocation, secure inventory credit balance, and advise shipment timeline.`;
+
+            const gmailWebComposeURL = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(BUSINESS_EMAIL)}&su=${encodeURIComponent(subjectLine)}&body=${encodeURIComponent(emailBody)}`;
+            window.open(gmailWebComposeURL, '_blank');
+        }
+
+        renderMainGrid("ALL");
+    </script>
+</body>
+</html>
